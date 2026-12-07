@@ -1,0 +1,1 @@
+{"type":"module","scripts":{"start":"node server.js","test":"node --test tests/*.test.js"},"engines":{"node":">=18"},"license":"MIT","private":false,"description":"文枢：可解释、可复现的 AI 古诗词深读学伴"}

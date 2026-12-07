@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="文枢：以《蒹葭》为例，把诊断、个性化路径、循证伴读、情境探究和再测连成可解释的学习闭环。">
+  <title>文枢 · AI 古诗词深读学伴</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <button class="brand" data-view-target="home" aria-label="返回学习首页">
+        <span class="brand-seal">文</span>
+        <span><strong>文枢</strong><small>AI 深读学伴</small></span>
+      </button>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view-target="home"><span class="nav-index">01</span><span>学习首页</span></button>
+        <button class="nav-item" data-view-target="path"><span class="nav-index">02</span><span>我的路径</span></button>
+        <button class="nav-item" data-view-target="reader"><span class="nav-index">03</span><span>循证伴读</span></button>
+        <button class="nav-item" data-view-target="lab"><span class="nav-index">04</span><span>意境实验室</span></button>
+        <button class="nav-item" data-view-target="review"><span class="nav-index">05</span><span>再测与报告</span></button>
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot"></span>
+        <span>本地智能模式</span>
+        <small>无需登录 · 数据留在本机</small>
+      </div>
+      <button class="text-button about-open" type="button">作品与 AI 说明</button>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="breadcrumb">大学语文 · 古诗词深读</p>
+          <h2 id="view-title">学习首页</h2>
+        </div>
+        <div class="top-actions">
+          <button id="read-page" class="icon-button" type="button" title="朗读当前诗文">朗读</button>
+          <button id="font-toggle" class="icon-button" type="button" aria-pressed="false" title="切换大字号">大字</button>
+          <button id="contrast-toggle" class="icon-button" type="button" aria-pressed="false" title="切换高对比度">高对比</button>
+          <button id="reset-demo" class="icon-button subtle" type="button">重置演示</button>
+        </div>
+      </header>
+
+      <main id="main" tabindex="-1">
+        <section class="view active" id="view-home" aria-labelledby="home-heading">
+          <div class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow">人工智能 + 文化与生活应用</p>
+              <h1 id="home-heading">从一首《蒹葭》，<br>找到适合你的深读路径。</h1>
+              <p class="hero-lead">不是替你读完，而是陪你找到证据。诊断薄弱点，安排小步任务，在循证问答和意境实验中形成自己的理解。</p>
+              <div class="hero-actions">
+                <button id="start-diagnostic" class="primary-button" type="button">开始 2 分钟诊断 <span>→</span></button>
+                <button class="secondary-button" data-view-target="reader" type="button">先读原诗</button>
+              </div>
+              <p class="micro-copy"><span class="tiny-lock">本机存储</span> 不采集姓名、学校或真实学生记录</p>
+            </div>
+            <div class="hero-art" aria-label="蒹葭诗意抽象插图，由 CSS 绘制">
+              <div class="sun"></div>
+              <div class="water-line line-one"></div>
+              <div class="water-line line-two"></div>
+              <div class="reed reed-one"></div><div class="reed reed-two"></div><div class="reed reed-three"></div>
+              <blockquote>所谓伊人<br>在水一方</blockquote>
+              <span class="art-caption">《诗经 · 秦风》</span>
+            </div>
+          </div>
+
+          <div class="stat-row" aria-label="学习概览">
+            <div class="stat-card"><span>当前综合掌握度</span><strong id="overall-mastery">32%</strong><small id="mastery-note">完成诊断后开始更新</small></div>
+            <div class="stat-card"><span>可核查文本证据</span><strong>8 则</strong><small>每则定位到原诗句</small></div>
+            <div class="stat-card"><span>本轮学习闭环</span><strong id="loop-progress">0 / 4</strong><small>诊断 · 路径 · 探究 · 再测</small></div>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel path-preview-panel">
+              <div class="panel-heading">
+                <div><p class="section-kicker">为你推荐</p><h3>下一步，先从哪里读？</h3></div>
+                <button class="text-button" data-view-target="path">查看完整路径 →</button>
+              </div>
+              <div id="home-path" class="home-path-list"></div>
+            </section>
+            <aside class="panel mood-panel">
+              <p class="section-kicker">学习节奏</p>
+              <h3>此刻感觉怎么样？</h3>
+              <p>状态只用于调整任务长度，不做心理诊断，也不会影响掌握度判定。</p>
+              <div class="mood-options" role="radiogroup" aria-label="当前学习状态">
+                <button class="mood-option selected" data-mood="calm" role="radio" aria-checked="true"><strong>可以专注</strong><span>按常规节奏学习</span></button>
+                <button class="mood-option" data-mood="anxious" role="radio" aria-checked="false"><strong>有点吃力</strong><span>把任务拆短一些</span></button>
+              </div>
+              <div id="mood-message" class="gentle-message">先完成一个小任务，比一次记住所有赏析更有用。</div>
+            </aside>
+          </div>
+
+          <section class="method-strip" aria-label="文枢学习闭环">
+            <div><span>01</span><strong>诊断</strong><small>4 道题定位薄弱点</small></div>
+            <div><span>02</span><strong>深读</strong><small>回答附原诗证据</small></div>
+            <div><span>03</span><strong>探究</strong><small>调参数验证理解</small></div>
+            <div><span>04</span><strong>再测</strong><small>更新掌握度与路径</small></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-path" aria-labelledby="path-heading">
+          <div class="section-intro">
+            <div><p class="eyebrow">可解释的个性化</p><h1 id="path-heading">这条路径，为什么适合你？</h1><p>掌握度由答题表现更新，路径按薄弱项优先排序。你可以看到推荐理由，也可以直接选择任意一步。</p></div>
+            <button class="secondary-button" id="path-rediagnose">重新诊断</button>
+          </div>
+          <div id="knowledge-grid" class="knowledge-grid"></div>
+          <div class="path-layout">
+            <section class="panel">
+              <div class="panel-heading"><div><p class="section-kicker">动态学习路径</p><h3>本轮 5 个深读任务</h3></div><span id="path-duration" class="pill"></span></div>
+              <div id="full-path" class="timeline"></div>
+            </section>
+            <aside class="panel algorithm-card">
+              <p class="section-kicker">算法透明卡</p><h3>推荐不是黑箱</h3>
+              <dl><div><dt>初始掌握度</dt><dd>0.32</dd></div><div><dt>更新方法</dt><dd>贝叶斯知识追踪</dd></div><div><dt>排序依据</dt><dd>薄弱项优先</dd></div><div><dt>状态影响</dt><dd>只调整任务时长</dd></div></dl>
+              <p>当前参数用于轻量演示，不代表标准化测评。真正教学使用前，需要教师校准题目与参数。</p>
+              <button id="export-report-path" class="secondary-button full-width">导出我的学习证据</button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-reader" aria-labelledby="reader-heading">
+          <div class="section-intro compact">
+            <div><p class="eyebrow">循证伴读</p><h1 id="reader-heading">答案旁边，永远留着原文。</h1><p>点击右侧导读或输入问题。基础模式只在内置材料中检索，找不到依据时会明确说不知道。</p></div>
+            <span class="pill evidence-pill">8 则证据 · 公版文本</span>
+          </div>
+          <div class="reader-layout">
+            <article class="poem-panel">
+              <header><div><span class="poem-source">《诗经 · 秦风》</span><h2>蒹葭</h2></div><button id="speak-poem" class="secondary-button">朗读全诗</button></header>
+              <div id="poem-content" class="poem-content"></div>
+              <div class="annotation-card"><strong>伴读提示</strong><p>先圈出三章里“没有变”的句子，再圈出“变了”的词。重复与变化，都是证据。</p></div>
+            </article>
+            <section class="chat-panel" aria-label="AI 伴读问答">
+              <header><div><span class="ai-mark">AI</span><div><h3>循证伴读</h3><small id="ai-mode-label">本地可解释检索</small></div></div><button id="clear-chat" class="text-button">清空对话</button></header>
+              <div class="guide-questions" id="guide-questions"></div>
+              <div id="chat-log" class="chat-log" aria-live="polite">
+                <div class="message assistant"><span class="message-label">文枢</span><p>你好。我会先找原诗依据，再组织回答。你可以问：“三章为什么重复？”</p></div>
+              </div>
+              <form id="chat-form" class="chat-form">
+                <label class="sr-only" for="chat-input">输入关于《蒹葭》的问题</label>
+                <textarea id="chat-input" rows="2" maxlength="180" placeholder="问一个与诗文有关的问题……" required></textarea>
+                <div><span>AI 辅助内容，请核对引文</span><button class="primary-button" type="submit">检索并回答</button></div>
+              </form>
+            </section>
+          </div>
+          <section class="panel evidence-map-panel">
+            <div class="panel-heading"><div><p class="section-kicker">知识图谱</p><h3>从字词到主旨，证据怎样连起来</h3></div><span class="small-note">点击节点可向伴读提问</span></div>
+            <div id="knowledge-map" class="knowledge-map"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-lab" aria-labelledby="lab-heading">
+          <div class="section-intro compact">
+            <div><p class="eyebrow">轻量情境探究</p><h1 id="lab-heading">如果诗中的距离可以改变呢？</h1><p>调节参数，观察画面和解释的变化。实验不替代文本阅读，而是帮助你验证“意象与形式如何影响感受”。</p></div>
+            <span class="pill">无需 VR 设备</span>
+          </div>
+          <div class="lab-layout">
+            <section class="scene-panel">
+              <div id="scene" class="scene" aria-label="随参数变化的蒹葭意境">
+                <div class="scene-moon"></div><div class="scene-mist"></div>
+                <div class="scene-person"></div>
+                <div class="scene-reeds left"></div><div class="scene-reeds right"></div>
+                <div class="scene-ripple r1"></div><div class="scene-ripple r2"></div>
+                <p id="scene-line">溯洄从之，道阻且长。</p>
+              </div>
+              <div class="observation"><span>观察记录</span><p id="scene-interpretation"></p></div>
+            </section>
+            <section class="panel lab-controls">
+              <p class="section-kicker">参数控制台</p><h3>一次只改变一个条件</h3>
+              <label for="distance">空间距离 <output id="distance-value">55</output></label>
+              <input id="distance" type="range" min="10" max="90" value="55">
+              <div class="range-labels"><span>近</span><span>远</span></div>
+              <label for="mist">水面雾气 <output id="mist-value">45</output></label>
+              <input id="mist" type="range" min="0" max="100" value="45">
+              <div class="range-labels"><span>清晰</span><span>朦胧</span></div>
+              <label for="repetition">保留章数 <output id="repetition-value">3</output></label>
+              <input id="repetition" type="range" min="1" max="3" value="3">
+              <div class="range-labels"><span>单章</span><span>三章</span></div>
+              <div class="lab-question">
+                <strong>探究判断</strong>
+                <p>当雾气变淡、伊人变近，“追寻的阻隔”就一定消失吗？</p>
+                <div class="choice-stack"><button data-lab-answer="wrong">是，看得清就能抵达</button><button data-lab-answer="correct">不一定，视觉接近不等于行动抵达</button></div>
+              </div>
+              <div id="lab-feedback" class="feedback" aria-live="polite">先调参数，再作出判断。</div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-review" aria-labelledby="review-heading">
+          <div class="section-intro">
+            <div><p class="eyebrow">再测与证据报告</p><h1 id="review-heading">读完之后，路径会发生什么变化？</h1><p>再测结果会更新掌握度。报告记录的是你的答题与操作，不给学习效果下夸张结论。</p></div>
+            <button id="start-review" class="primary-button">开始再测</button>
+          </div>
+          <div class="review-layout">
+            <section class="panel review-main">
+              <div id="review-welcome" class="empty-state"><span class="empty-character">证</span><h3>用 4 道迁移题检查理解</h3><p>题目涉及意象、章法、情境和开放阐释。答完后可以比较前后掌握度，并导出 JSON 证据报告。</p><button class="secondary-button" id="start-review-secondary">开始答题</button></div>
+              <div id="review-quiz" hidden></div>
+              <div id="review-results" hidden></div>
+            </section>
+            <aside class="panel report-card">
+              <p class="section-kicker">本轮学习证据</p><h3>真实记录，不虚构提升</h3>
+              <ul id="event-list"><li>尚未产生学习事件</li></ul>
+              <button id="export-report" class="secondary-button full-width">导出证据报告</button>
+              <button id="clear-data" class="text-button danger">清除本机学习记录</button>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer"><span>文枢 · 让每一次深读都有据可循</span><span>团队：岳增强 / 杨惠媛</span></footer>
+    </div>
+  </div>
+
+  <div class="ai-generated-badge" title="本作品部分代码、文字与界面素材由 AI 辅助生成">部分AI生成</div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="diagnostic-dialog" class="quiz-dialog">
+    <button class="dialog-close" data-close-dialog aria-label="关闭诊断">×</button>
+    <div id="diagnostic-content"></div>
+  </dialog>
+
+  <dialog id="about-dialog" class="about-dialog">
+    <button class="dialog-close" data-close-about aria-label="关闭说明">×</button>
+    <p class="eyebrow">作品说明</p><h2>文枢 · AI 古诗词深读学伴</h2>
+    <p>面向大学语文与传统文化课程的轻量网页应用。当前版本以《蒹葭》为完整示例，使用贝叶斯知识追踪、中文证据检索与参数化情境探究。</p>
+    <h3>团队分工</h3><p>队长岳增强：AI 工具使用、需求与方案构思、生成结果筛选和代码复核。成员杨惠媛：功能实操、可用性检查、连续录屏与素材整理。</p>
+    <h3>AI 使用声明</h3><p>本作品的部分方案文字、界面设计、代码和文档由 WorkBuddy AI 辅助生成，团队需实际审阅、测试并说明修改过程。应用界面的固定标识为“部分AI生成”。当前演示不调用外部大模型，不使用真实学生数据。</p>
+    <h3>边界</h3><p>掌握度是演示性估计，不是心理或学业诊断；AI 回答可能出错，请核对原诗与教师指导。情绪选项仅调整任务长度。</p>
+  </dialog>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
