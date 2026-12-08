@@ -6,7 +6,7 @@
 
 ## 公开链接
 
-- 公开代码仓库：<https://github.com/yue976/fnn>。仓库已创建并设为公开，源码与文档随参赛材料包提供，链接保持长期有效。
+- 公开代码仓库：<https://github.com/yue976/fnn>。仓库已创建并设为公开，全部源码（17 个文件，含 README、LICENSE、.github/workflows/pages.yml）已通过 git 推送至 main 分支，提交号 5fa7956，链接保持长期有效。
 - 在线演示：<https://wenshu-ai-companion.app.workbuddy.host/?sharecode=KSLCHHQH2I>。可公开访问的作品链接，与本地运行版本功能一致，右下角同样常驻「部分AI生成」。
 
 按竞赛规则，公开代码仓库链接属于鼓励项，有独立源码的作品适用；在线演示链接供评审直接打开核对。两项链接已同步写入解决方案第 2.3 节、答辩 PPT 和提交说明。
